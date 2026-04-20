@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мои минералы — Каталог коллекции</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --card: #ffffff;
+    --border: #2e2820;
+    --gold: #c8a96e;
+    --gold-light: #e8c98e;
+    --gold-dim: #7a6540;
+    --text: #e8e0d0;
+    --text-muted: #8a7d6a;
+    --text-dim: #5a5040;
+    --ign: #c0522a;
+    --ign-bg: #ffffff;
+    --meta: #5a7ab5;
+    --meta-bg: #101828;
+    --sed: #5a9060;
+    --sed-bg: #0e1e12;
+    --org: #b87830;
+    --org-bg: #251808;
+    --min: #7a60b0;
+    --min-bg: #1a1030;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 64px 24px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(200,169,110,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(42px, 6vw, 72px);
+    color: var(--gold-light);
+    line-height: 1.1;
+    margin-bottom: 16px;
+    letter-spacing: 0.02em;
+  }
+  .header-line {
+    width: 80px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+    margin: 16px auto;
+  }
+  .header-count {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 24px 48px;
+  }
+  .leg-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    padding: 5px 12px;
+    border: 0.5px solid var(--border);
+    border-radius: 20px;
+  }
+  .leg-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+
+  /* GRID */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+    padding: 0 24px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .card:hover {
+    border-color: var(--gold-dim);
+    transform: translateY(-2px);
+  }
+
+  .card-number {
+    position: absolute;
+    top: 12px; right: 12px;
+    z-index: 10;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.8);
+    background: rgba(0,0,0,0.45);
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  /* PHOTO */
+  .card-photo {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    background: var(--surface);
+  }
+  .card-photo-placeholder {
+    width: 100%;
+    height: 200px;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+  }
+
+  /* BODY */
+  .card-body {
+    padding: 16px 18px 14px;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+  .card-location-text {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .card-group-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .card-fact {
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  /* MAP */
+  .card-map {
+    width: 100%;
+    height: 180px;
+    border: none;
+    display: block;
+    background: var(--surface);
+    filter: grayscale(0.3) contrast(0.9);
+  }
+  .map-label {
+    padding: 6px 18px 8px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .map-label::before {
+    content: '';
+    display: inline-block;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gold-dim);
+    flex-shrink: 0;
+  }
+
+  /* GROUP COLORS */
+  .g-ign { background: var(--ign-bg); color: var(--ign); border: 0.5px solid var(--ign); }
+  .g-meta { background: var(--meta-bg); color: var(--meta); border: 0.5px solid var(--meta); }
+  .g-sed { background: var(--sed-bg); color: var(--sed); border: 0.5px solid var(--sed); }
+  .g-org { background: var(--org-bg); color: var(--org); border: 0.5px solid var(--org); }
+  .g-min { background: var(--min-bg); color: var(--min); border: 0.5px solid var(--min); }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 11px;
+    color: var(--text-dim);
+    border-top: 0.5px solid var(--border);
+    letter-spacing: 0.1em;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-subtitle">Личная коллекция</div>
+  <h1>Мои минералы</h1>
+  <div class="header-line"></div>
+  <div class="header-count">34 образца · Урал · Россия · Мир</div>
+</header>
+
+<div class="legend">
+  <div class="leg-item"><span class="leg-dot" style="background:#c0522a"></span>Магматические</div>
+  <div class="leg-item"><span class="leg-dot" style="background:#5a7ab5"></span>Метаморфические</div>
+  <div class="leg-item"><span class="leg-dot" style="background:#5a9060"></span>Осадочные</div>
+  <div class="leg-item"><span class="leg-dot" style="background:#b87830"></span>Органогенные</div>
+  <div class="leg-item"><span class="leg-dot" style="background:#7a60b0"></span>Минерал</div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<footer>Уральская коллекция минералов · Карты © OpenStreetMap</footer>
+
+<script>
+const minerals = [
+  {
+    n:1, name:"Кварц",
+    loc:"Астафьевское месторождение, Нагайбакский р-н, Южный Урал, Россия",
+    group:"min", groupName:"Минерал",
+    emoji:"🪨",
+    fact:"Кварц — один из самых распространённых минералов земной коры (≈12%). Его пьезоэлектрические свойства лежат в основе работы кварцевых часов и осцилляторов в смартфонах.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Quartz%2C_Tibet.jpg/480px-Quartz%2C_Tibet.jpg",
+    lat:53.08, lon:59.55, zoom:9
+  },
+  {
+    n:2, name:"Турмалин Шерл в сланце",
+    loc:"Черноозёрский рудник никелевых руд, Южный Урал, Россия",
+    group:"meta", groupName:"Метаморфические",
+    emoji:"🖤",
+    fact:"Шерл — чёрная разновидность турмалина. При нагревании или сдавливании он вырабатывает электрический заряд — пироэлектрический и пьезоэлектрический эффект.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Schorl-119736.jpg/480px-Schorl-119736.jpg",
+    lat:54.1, lon:60.2, zoom:9
+  },
+  {
+    n:3, name:"Флюорит",
+    loc:"Суранское месторождение, Башкортостан, Южный Урал, Россия",
+    group:"min", groupName:"Минерал",
+    emoji:"🟣",
+    fact:"Флюорит светится под ультрафиолетом — именно от него произошло слово «флюоресценция». Древние римляне вырезали из него кубки, веря, что он защищает от опьянения.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Fluorite_with_Quartz-72392.jpg/480px-Fluorite_with_Quartz-72392.jpg",
+    lat:54.35, lon:58.0, zoom:9
+  },
+  {
+    n:4, name:"Лиственит",
+    loc:"Мидякское месторождение (Au), Башкортостан, Южный Урал, Россия",
+    group:"meta", groupName:"Метаморфические",
+    emoji:"🟢",
+    fact:"Лиственит образуется при замещении ультрабазитов карбонатами и хромистыми слюдами. Часто служит индикатором золотого оруденения.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Listvenite_Russia.jpg/480px-Listvenite_Russia.jpg",
+    lat:55.1, lon:58.4, zoom:9
+  },
+  {
+    n:5, name:"Кальцит",
+    loc:"Андрее-Юльевский прiiск, Челябинская обл., Южный Урал, Россия",
+    group:"sed", groupName:"Осадочные",
+    emoji:"⬜",
+    fact:"Прозрачный кальцит двоит изображение — двойное лучепреломление. Именно это явление помогло Гюйгенсу открыть поляризацию света в XVII веке.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Calcite_-_Sweetwater_Mine%2C_Reynolds_Co%2C_Missouri%2C_USA.jpg/480px-Calcite_-_Sweetwater_Mine%2C_Reynolds_Co%2C_Missouri%2C_USA.jpg",
+    lat:55.4, lon:60.2, zoom:9
+  },
+  {
+    n:6, name:"Родонит",
+    loc:"Мало-Седельниковское месторождение, Свердловская обл., Средний Урал, Россия",
+    group:"meta", groupName:"Метаморфические",
+    emoji:"🩷",
+    fact:"Родонит — официальный символ Свердловской области. В XIX веке из него был изготовлен саркофаг для Марии Александровны, супруги Александра II.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Rhodonite_-_Broken_Hill%2C_New_South_Wales%2C_Australia.jpg/480px-Rhodonite_-_Broken_Hill%2C_New_South_Wales%2C_Australia.jpg",
+    lat:56.85, lon:60.6, zoom:9
+  },
+  {
+    n:7, name:"Нефелин",
+    loc:"Каслинский район, Вишнёвые горы, Южный Урал, Россия",
+    group:"ign", groupName:"Магматические",
+    emoji:"🔵",
+    fact:"Нефелин назван от греч. «облако» — его порошок мутнеет в воде. Ключевое промышленное сырьё для алюминиевой отрасли.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Nepheline_syenite_pegmatite.jpg/480px-Nepheline_syenite_pegmatite.jpg",
+    lat:55.37, lon:60.77, zoom:10
+  },
+  {
+    n:8, name:"Гранат-андрадит",
+    loc:"Шелеинское месторождение, Челябинская обл., Южный Урал, Россия",
+    group:"meta", groupName:"Метаморфические",
+    emoji:"🟤",
+    fact:"Уральский демантоид (зелёный андрадит) превосходит алмаз по дисперсии света. Ювелиры Фаберже называли его «изумрудом с огнём».",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Andradite-Grossular-Hedenbergite_-_Val_Malenco%2C_Sondrio_Province%2C_Lombardy%2C_Italy.jpg/480px-Andradite-Grossular-Hedenbergite_-_Val_Malenco%2C_Sondrio_Province%2C_Lombardy%2C_Italy.jpg",
+    lat:55.0, lon:60.4, zoom:9
+  },
+  {
+    n:9, name:"Кремень",
+    loc:"Чекуровское проявление, Челябинская обл., Южный Урал, Россия",
+    group:"sed", groupName:"Осадочные",
+    emoji:"🪨",
+    fact:"Кремень использовался людьми более 3 миллионов лет. Высекая им искры о пирит, люди добывали огонь ещё 400 000 лет назад.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Flint_from_Møns_Klint.jpg/480px-Flint_from_Møns_Klint.jpg",
+    lat:55.2, lon:60.1, zoom:9
+  },
+  {
+    n:10, name:"Агат",
+    loc:"Свердловская обл., Средний Урал, Россия",
+    group:"min", groupName:"Минерал",
+    emoji:"🌀",
+    fact:"Каждый слой агата — отдельная «эпоха» насыщения пустоты минеральным раствором, длившаяся тысячи лет. По числу полосок можно приблизительно судить о возрасте камня.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Agate_esprit_deau.jpg/480px-Agate_esprit_deau.jpg",
+    lat:57.0, lon:60.5, zoom:8
+  },
+  {
+    n:11, name:"Халцедон",
+    loc:"Касаргинский карьер, Челябинская обл., Южный Урал, Россия",
+    group:"min", groupName:"Минерал",
+    emoji:"🩵",
+    fact:"Халцедон пронизан микроскопическими волокнами кварца длиной в тысячные доли миллиметра — именно они придают ему характерный восковой блеск.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Chalcedony_-_blue.jpg/480px-Chalcedony_-_blue.jpg",
+    lat:55.3, lon:61.4, zoom:10
+  },
+  {
+    n:12, name:"Полевой шпат",
+    loc:"Ерёмкинская копь, Челябинская обл., Южный Урал, Россия",
+    group:"ign", groupName:"Магматические",
+    emoji:"⬜",
+    fact:"Полевые шпаты составляют более половины земной коры. Лунный камень, лабрадор и солнечный камень — всё это их разновидности.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Feldspar-group_2.jpg/480px-Feldspar-group_2.jpg",
+    lat:55.5, lon:60.8, zoom:10
+  },
+  {
+    n:13, name:"Пирит в сланце",
+    loc:"Черноозёрский рудник никелевых руд, Южный Урал, Россия",
+    group:"sed", groupName:"Осадочные",
+    emoji:"✨",
+    fact:"«Золото дураков» — пирит так похож на золото, что вводил в заблуждение первооткрывателей. Однако в ряде месторождений в нём содержится «невидимое» настоящее золото.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/2780M-pyrite1.jpg/480px-2780M-pyrite1.jpg",
+    lat:54.1, lon:60.2, zoom:9
+  },
+  {
+    n:14, name:"Селенит",
+    loc:"р. Ирень (правый берег), Пермский край, Средний Урал, Россия",
+    group:"sed", groupName:"Осадочные",
+    emoji:"🌕",
+    fact:"Селенит — волокнистый гипс. При полировке даёт эффект «кошачьего глаза». Греки называли его «лунным камнем» за серебристое мерцание.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Selenite_Gypsum_from_Chihuahua_Mexico.jpg/480px-Selenite_Gypsum_from_Chihuahua_Mexico.jpg",
+    lat:57.4, lon:56.9, zoom:9
+  },
+  {
+    n:15, name:"Дымчатый кварц",
+    loc:"Ерёмкинская копь, Челябинская обл., Южный Урал, Россия",
+    group:"min", groupName:"Минерал",
+    emoji:"🌫️",
+    fact:"Дымчатый цвет возникает из-за дефектов кристаллической решётки под действием природной радиации. В Шотландии он считается национальным камнем.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Quartz_smoky_with_mica.jpg/480px-Quartz_smoky_with_mica.jpg",
+    lat:55.5, lon:60.8, zoom:10
+  },
+  {
+    n:16, name:"Турмалин Шерл",
+    loc:"Бразилия",
+    group:"min", groupName:"Минерал",
+    emoji:"🖤",
+    fact:"Шерл встречается во всех типах горных пород и на всех континентах. Он может одновременно нести разные электрические полюса на противоположных концах кристалла.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Schorl-119736.jpg/480px-Schorl-119736.jpg",
+    lat:-15.0, lon:-47.0, zoom:4
+  },
+  {
+    n:17, name:"Фуксит",
+    loc:"Бразилия",
+    group:"meta", groupName:"Метаморфические",
+    emoji:"💚",
+    fact:"Фуксит — хромистая слюда ярко-зелёного цвета. В Бразилии он образует сростки с рубином, создавая эффектный бело-зелёно-красный узор.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Fuchsite-217399.jpg/480px-Fuchsite-217399.jpg",
+    lat:-14.0, lon:-45.0, zoom:4
+  },
+  {
+    n:18, name:"Рубиновый кварц (жеода)",
+    loc:"Россия",
+    group:"min", groupName:"Минерал",
+    emoji:"🔴",
+    fact:"Красный цвет «рубинового кварца» обусловлен мельчайшими включениями гематита. Жеодовые полости заполняются минералами на протяжении миллионов лет.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Quartz%2C_Tibet.jpg/480px-Quartz%2C_Tibet.jpg",
+    lat:56.0, lon:60.0, zoom:5
+  },
+  {
+    n:19, name:"Арагонит",
+    loc:"Крым, Россия",
+    group:"sed", groupName:"Осадочные",
+    emoji:"🟡",
+    fact:"Жемчуг и перламутр моллюсков состоят именно из арагонита — полиморфа кальцита. При 400 °C арагонит необратимо превращается в кальцит.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Aragonit_BMNH.jpg/480px-Aragonit_BMNH.jpg",
+    lat:45.0, lon:34.0, zoom:8
+  },
+  {
+    n:20, name:"Агат (второй образец)",
+    loc:"Россия",
+    group:"min", groupName:"Минерал",
+    emoji:"🌀",
+    fact:"Не существует двух одинаковых агатов. Бразилия и Уругвай ежегодно экспортируют тысячи тонн агата; крупнейший найденный агат весил более 200 кг.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Agate_esprit_deau.jpg/480px-Agate_esprit_deau.jpg",
+    lat:56.0, lon:60.0, zoom:5
+  },
+  {
+    n:21, name:"Кремень (второй образец)",
+    loc:"Россия",
+    group:"sed", groupName:"Осадочные",
+    emoji:"🪨",
+    fact:"Кремень настолько твёрд (7 по Моосу), что царапает стекло. Эпоха огнестрельного оружия стала возможной благодаря кремниевым замкам мушкетов.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Flint_from_Møns_Klint.jpg/480px-Flint_from_Møns_Klint.jpg",
+    lat:56.0, lon:54.0, zoom:5
+  },
+  {
+    n:22, name:"Сильвинит",
+    loc:"Верхнекамское месторождение, Пермский край, Россия",
+    group:"sed", groupName:"Осадочные (эвапориты)",
+    emoji:"🟠",
+    fact:"Верхнекамское месторождение — одно из крупнейших в мире калийных солей. Его запасы обеспечивают производство удобрений для всего сельского хозяйства России.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Sylvite-186041.jpg/480px-Sylvite-186041.jpg",
+    lat:59.4, lon:56.7, zoom:9
+  },
+  {
+    n:23, name:"Заринит",
+    loc:"Каменушанское месторождение, Кемеровская обл., Россия",
+    group:"min", groupName:"Минерал",
+    emoji:"🔷",
+    fact:"Заринит — редкий российский минерал, открытый на Алтае и названный в честь города Заринск. Кристаллы отличаются синевато-голубыми тонами.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Agate_esprit_deau.jpg/480px-Agate_esprit_deau.jpg",
+    lat:53.7, lon:84.9, zoom:8
+  },
+  {
+    n:24, name:"Зубы акулы Squalicorax",
+    loc:"Россия (меловые отложения)",
+    group:"org", groupName:"Органогенные",
+    emoji:"🦷",
+    fact:"Squalicorax — вымершая акула мелового периода (100–66 млн лет). Её пилообразные зубы находят по всему миру. Эти акулы были «мусорщиками» древних морей.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Squalicorax_kaupi_tooth.jpg/480px-Squalicorax_kaupi_tooth.jpg",
+    lat:54.0, lon:50.0, zoom:5
+  },
+  {
+    n:25, name:"Окаменелое дерево",
+    loc:"Россия",
+    group:"org", groupName:"Органогенные",
+    emoji:"🌳",
+    fact:"Окаменение — замещение органики кремнезёмом. Занимает от 100 до 10 000 лет. Иногда сохраняется клеточная структура с точностью до долей миллиметра.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/PetrifiedWood.jpg/480px-PetrifiedWood.jpg",
+    lat:55.0, lon:55.0, zoom:5
+  },
+  {
+    n:26, name:"Обсидиан",
+    loc:"Бразилия",
+    group:"ign", groupName:"Магматические",
+    emoji:"⬛",
+    fact:"Обсидиан — вулканическое стекло. Его режущая кромка острее хирургического скальпеля: тоньше одного нанометра. В современной медицине его применяют для особо точных операций.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/ObsidianOregon.jpg/480px-ObsidianOregon.jpg",
+    lat:-14.0, lon:-48.0, zoom:4
+  },
+  {
+    n:27, name:"Агат (жеода)",
+    loc:"Россия",
+    group:"min", groupName:"Минерал",
+    emoji:"🌀",
+    fact:"Агатовые жеоды снаружи выглядят как невзрачный камень, но внутри — сверкающий грот из кварцевых кристаллов. Их иногда называют «каменными яйцами».",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Agate_esprit_deau.jpg/480px-Agate_esprit_deau.jpg",
+    lat:56.0, lon:58.0, zoom:5
+  },
+  {
+    n:28, name:"Змеевик",
+    loc:"Астафьевское месторождение, Нагайбакский р-н, Южный Урал, Россия",
+    group:"meta", groupName:"Метаморфические",
+    emoji:"🐍",
+    fact:"Из змеевика (серпентинита) облицован «Малахитовый зал» Эрмитажа. Он стал символом уральского камнерезного искусства.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Serpentinite_block.jpg/480px-Serpentinite_block.jpg",
+    lat:53.08, lon:59.55, zoom:9
+  },
+  {
+    n:29, name:"Криноидный известняк",
+    loc:"Россия",
+    group:"org", groupName:"Органогенные",
+    emoji:"🌊",
+    fact:"Криноиды («морские лилии») — животные, не растения. Криноидный известняк — буквально живой архив древних океанов, накопленный на морском дне сотни миллионов лет назад.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Crinoid_limestone.jpg/480px-Crinoid_limestone.jpg",
+    lat:55.0, lon:53.0, zoom:5
+  },
+  {
+    n:30, name:"Голубой говлит (хаулит)",
+    loc:"неизвестно",
+    group:"sed", groupName:"Осадочные",
+    emoji:"💙",
+    fact:"Натуральный хаулит белый с серыми прожилками. «Голубой» — это хаулит, окрашенный под бирюзу. Его пористость такова, что отличить его от настоящей бирюзы под силу только специалисту.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Howlite_USGS.jpg/480px-Howlite_USGS.jpg",
+    lat:50.0, lon:20.0, zoom:3
+  },
+  {
+    n:31, name:"Атлантисит",
+    loc:"Тасмания, Австралия",
+    group:"meta", groupName:"Метаморфические",
+    emoji:"💚",
+    fact:"Атлантисит — торговое название серпентин-стихтитовой породы из Тасмании. Зелёный серпентин и фиолетовый стихтит создают неповторимый рисунок. Назван в честь мифической Атлантиды.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Serpentinite_block.jpg/480px-Serpentinite_block.jpg",
+    lat:-42.0, lon:146.5, zoom:7
+  },
+  {
+    n:32, name:"Халькопирит",
+    loc:"Армения",
+    group:"min", groupName:"Минерал",
+    emoji:"🌈",
+    fact:"Халькопирит — главная руда меди. Его радужная побежалость — результат тончайшей оксидной плёнки. Около 80% мировой добычи меди получают именно из халькопирита.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Chalcopyrite-Quartz-38240.jpg/480px-Chalcopyrite-Quartz-38240.jpg",
+    lat:40.2, lon:44.5, zoom:7
+  },
+  {
+    n:33, name:"Магнетит оолитовый",
+    loc:"Рудногорское месторождение, Иркутская обл., Россия",
+    group:"sed", groupName:"Осадочные (хемогенные)",
+    emoji:"🧲",
+    fact:"Оолитовый магнетит состоит из крошечных шариков, осаждавшихся в тёплых мелководных морях. Именно из магнетита китайцы сделали первые компасы более 2000 лет назад.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Magnetite-118736.jpg/480px-Magnetite-118736.jpg",
+    lat:57.2, lon:103.5, zoom:8
+  },
+  {
+    n:34, name:"Апатит",
+    loc:"Россия",
+    group:"min", groupName:"Минерал",
+    emoji:"🟢",
+    fact:"Зубная эмаль и кости человека состоят из биологического апатита. Хибинские месторождения апатита — крупнейшие в мире запасы фосфорных удобрений. Назван от греч. «обман» — часто маскируется под другие минералы.",
+    img:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Apatite_Canada.jpg/480px-Apatite_Canada.jpg",
+    lat:67.6, lon:33.7, zoom:8
+  }
+];
+
+const groupClass = { ign:"g-ign", meta:"g-meta", sed:"g-sed", org:"g-org", min:"g-min" };
+
+const grid = document.getElementById('grid');
+
+minerals.forEach(m => {
+  const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${m.lon-2},${m.lat-1.5},${m.lon+2},${m.lat+1.5}&layer=mapnik&marker=${m.lat},${m.lon}`;
+
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <span class="card-number">${m.n}</span>
+    <img class="card-photo" src="${m.img}" alt="${m.name}"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <div class="card-photo-placeholder" style="display:none">${m.emoji}</div>
+    <div class="card-body">
+      <div class="card-name">${m.name}</div>
+      <div class="card-location-text">📍 ${m.loc}</div>
+      <span class="card-group-badge ${groupClass[m.group]}">${m.groupName}</span>
+      <div class="card-fact">${m.fact}</div>
+    </div>
+    <div class="map-label">${m.loc}</div>
+    <iframe class="card-map"
+      src="${mapSrc}"
+      loading="lazy"
+      title="Карта: ${m.name}"
+      allowfullscreen></iframe>
+  `;
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>
